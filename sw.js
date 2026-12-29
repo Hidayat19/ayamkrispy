@@ -1,5 +1,5 @@
 /* Service worker: cache the whole app so it works offline. */
-const CACHE = 'ayamkrispy-web-v6';
+const CACHE = 'ayamkrispy-web-v7';
 const ASSETS = [
   './',
   'index.html',

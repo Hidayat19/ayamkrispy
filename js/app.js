@@ -1077,13 +1077,16 @@
       '<div class="page">' +
         '<p class="intro">Video tutorial dan ebook usaha ayam krispy. Pilih salah satu untuk dibuka di tab baru.</p>' +
         items.map(function (it, idx) {
+          var thumbInner =
+            (it.thumb ? '<img src="' + esc(it.thumb) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="media-placeholder">' + ICON.book + '</div>') +
+            '<span class="media-play">' + ICON.play + '</span>';
+          var thumb = it.kind === 'video'
+            ? '<a class="media-thumb media-link" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(it.title) + '">' + thumbInner + '</a>'
+            : '<div class="media-thumb">' + thumbInner + '</div>';
           return '<div class="card' + (idx ? ' mt-12' : '') + '">' +
-            '<div class="media-thumb">' +
-              (it.thumb ? '<img src="' + esc(it.thumb) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="media-placeholder">' + ICON.book + '</div>') +
-              '<span class="media-play">' + ICON.play + '</span>' +
-            '</div>' +
+            thumb +
             '<div style="margin-top:10px"><span class="tool-title">' + esc(it.title) + '</span><br><span style="color:var(--text-muted);font-size:13px">' + esc(it.desc) + '</span></div>' +
-            '<a class="btn ' + (it.kind === 'video' ? 'btn-primary' : 'btn-gold') + '" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" style="margin-top:12px;display:block;text-align:center;text-decoration:none">' + (it.kind === 'video' ? 'Tonton Video' : 'Buka Ebook') + '</a>' +
+            (it.kind === 'video' ? '' : '<a class="btn btn-gold" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" style="margin-top:12px;display:block;text-align:center;text-decoration:none">Buka Ebook</a>') +
           '</div>';
         }).join('') +
         '<p class="footnote">Ayam Krispy Business Starter Kit</p>' +
