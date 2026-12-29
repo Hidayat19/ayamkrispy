@@ -12,6 +12,7 @@
     grid: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>',
     megaphone: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>',
     chevron: '<svg class="chev-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>',
@@ -240,6 +241,7 @@
     { route: 'beranda', label: 'Beranda', icon: 'home' },
     { route: 'alat', label: 'Alat', icon: 'grid' },
     { route: 'promosi', label: 'Promosi', icon: 'megaphone' },
+    { route: 'tutorial', label: 'Tutorial', icon: 'play' },
     { route: 'panduan', label: 'Panduan', icon: 'book' }
   ];
 
@@ -1058,6 +1060,37 @@
   };
 
   /* =====================================================================
+     TUTORIAL & EBOOK
+     ===================================================================== */
+
+  VIEWS.tutorial = function () {
+    setTopbar('Tutorial & Ebook', false);
+    setNav('tutorial');
+
+    var items = [
+      { kind: 'video', title: 'Video Tutorial 1', desc: 'Tonton panduan usaha ayam krispy.', href: 'https://drive.google.com/file/d/15kX6FPrjpwfoZy0ZYWR5tpRsaKOE7e-C/view?usp=sharing', thumb: 'https://drive.google.com/thumbnail?id=15kX6FPrjpwfoZy0ZYWR5tpRsaKOE7e-C&sz=w600' },
+      { kind: 'video', title: 'Video Tutorial 2', desc: 'Tonton panduan usaha ayam krispy.', href: 'https://drive.google.com/file/d/11yLgJkdK6R3OK5EqYEO2Q3XJSY1FxwIB/view?usp=sharing', thumb: 'https://drive.google.com/thumbnail?id=11yLgJkdK6R3OK5EqYEO2Q3XJSY1FxwIB&sz=w600' },
+      { kind: 'ebook', title: 'Ebook Usaha Ayam Krispy', desc: 'Buka ebook di tab baru.', href: 'https://drive.google.com/drive/folders/1o1vizeFv25FWwVfo-fp2y8f0E4JWFUXr?usp=sharing', thumb: null }
+    ];
+
+    view.innerHTML =
+      '<div class="page">' +
+        '<p class="intro">Video tutorial dan ebook usaha ayam krispy. Pilih salah satu untuk dibuka di tab baru.</p>' +
+        items.map(function (it, idx) {
+          return '<div class="card' + (idx ? ' mt-12' : '') + '">' +
+            '<div class="media-thumb">' +
+              (it.thumb ? '<img src="' + esc(it.thumb) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="media-placeholder">' + ICON.book + '</div>') +
+              '<span class="media-play">' + ICON.play + '</span>' +
+            '</div>' +
+            '<div style="margin-top:10px"><span class="tool-title">' + esc(it.title) + '</span><br><span style="color:var(--text-muted);font-size:13px">' + esc(it.desc) + '</span></div>' +
+            '<a class="btn ' + (it.kind === 'video' ? 'btn-primary' : 'btn-gold') + '" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" style="margin-top:12px;display:block;text-align:center">' + (it.kind === 'video' ? 'Tonton Video' : 'Buka Ebook') + '</a>' +
+          '</div>';
+        }).join('') +
+        '<p class="footnote">Ayam Krispy Business Starter Kit</p>' +
+      '</div>';
+  };
+
+  /* =====================================================================
      PANDUAN
      ===================================================================== */
 
@@ -1076,12 +1109,6 @@
             '3. Tekan Simpan perubahan. Data tersimpan di browser ini dan tetap ada saat aplikasi ditutup.<br>' +
             '4. Tekan Reset bila ingin kembali ke contoh awal.' +
           '</p>' +
-        '</div>' +
-        '<div class="card mt-12">' +
-          '<h2 class="card-title">Tutorial &amp; Ebook</h2>' +
-          '<p style="margin:8px 0 0;color:var(--text-muted);font-size:13px;line-height:1.55">Video tutorial dan ebook usaha ayam krispy. Link dibuka di tab baru.</p>' +
-          '<div class="btn-row" style="margin-top:12px"><a class="btn btn-primary" href="https://drive.google.com/file/d/15kX6FPrjpwfoZy0ZYWR5tpRsaKOE7e-C/view?usp=sharing" target="_blank" rel="noopener noreferrer">Video 1</a><a class="btn btn-outline" href="https://drive.google.com/file/d/11yLgJkdK6R3OK5EqYEO2Q3XJSY1FxwIB/view?usp=sharing" target="_blank" rel="noopener noreferrer">Video 2</a></div>' +
-          '<a class="btn btn-gold" href="https://drive.google.com/drive/folders/1o1vizeFv25FWwVfo-fp2y8f0E4JWFUXr?usp=sharing" target="_blank" rel="noopener noreferrer" style="margin-top:10px">Buka Ebook</a>' +
         '</div>' +
         '<div class="card mt-12">' +
           '<h2 class="card-title">Data &amp; penyimpanan</h2>' +
