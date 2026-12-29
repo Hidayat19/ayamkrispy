@@ -1083,7 +1083,7 @@
               '<span class="media-play">' + ICON.play + '</span>' +
             '</div>' +
             '<div style="margin-top:10px"><span class="tool-title">' + esc(it.title) + '</span><br><span style="color:var(--text-muted);font-size:13px">' + esc(it.desc) + '</span></div>' +
-            '<a class="btn ' + (it.kind === 'video' ? 'btn-primary' : 'btn-gold') + '" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" style="margin-top:12px;display:block;text-align:center">' + (it.kind === 'video' ? 'Tonton Video' : 'Buka Ebook') + '</a>' +
+            '<a class="btn ' + (it.kind === 'video' ? 'btn-primary' : 'btn-gold') + '" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" style="margin-top:12px;display:block;text-align:center;text-decoration:none">' + (it.kind === 'video' ? 'Tonton Video' : 'Buka Ebook') + '</a>' +
           '</div>';
         }).join('') +
         '<p class="footnote">Ayam Krispy Business Starter Kit</p>' +
