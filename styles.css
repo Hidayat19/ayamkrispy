@@ -425,7 +425,11 @@ textarea.edit { resize: vertical; line-height: 1.45; min-height: 56px; }
 }
 .media-placeholder { color: var(--maroon); opacity: .7; }
 .media-placeholder svg { width: 64px; height: 64px; }
-.media-link { display: block; text-decoration: none; cursor: pointer; }
+.media-frame { width: 100%; border: 0; border-radius: 12px; overflow: hidden; background: #000; margin: 8px 0; }
+.media-frame-video { position: relative; padding-bottom: 56.25%; height: 0; }
+.media-frame-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.media-frame-doc iframe { width: 100%; height: 60vh; border: 0; display: block; }
+.media-link { display: block; text-decoration: none; cursor: pointer; border: 0; padding: 0; background: transparent; width: 100%; font: inherit; }
 .photo-hint { text-align: right; color: var(--text-muted); font-size: 11px; margin: 4px 0 0; }
 .caption-head { display: flex; align-items: center; gap: 10px; }
 .caption-title { flex: 1 1 0; font-family: 'RMedium', var(--font); font-weight: 500; font-size: 16px; }
