@@ -276,6 +276,20 @@
     }).join('');
   }
 
+  function openMediaModal(title, src, kind) {
+    var frame = kind === 'video'
+      ? '<video controls playsinline preload="metadata" src="' + esc(src) + '" style="width:100%;max-height:60vh;border-radius:12px;background:#000;display:block"></video>'
+      : '<iframe src="' + esc(src) + '" title="' + esc(title) + '" style="width:100%;height:60vh;border:0;border-radius:12px;background:#fff"></iframe>';
+    openModal(
+      '<h3>' + esc(title) + '</h3>' +
+      frame +
+      '<div class="modal-stack" style="margin-top:12px">' +
+      '<button class="btn btn-primary" id="mCloseMedia">Tutup</button>' +
+      '</div>'
+    );
+    $('mCloseMedia').onclick = closeModal;
+  }
+
   var VIEWS = {};
   var TOOL_ROUTES = { kalkulator: 1, menu: 1, checklist: 1, sop: 1 };
 
@@ -1068,29 +1082,37 @@
     setNav('tutorial');
 
     var items = [
-      { kind: 'video', title: 'Video Tutorial 1', desc: 'Tonton panduan usaha ayam krispy.', href: 'https://drive.google.com/file/d/15kX6FPrjpwfoZy0ZYWR5tpRsaKOE7e-C/view?usp=sharing', thumb: 'https://drive.google.com/thumbnail?id=15kX6FPrjpwfoZy0ZYWR5tpRsaKOE7e-C&sz=w600' },
-      { kind: 'video', title: 'Video Tutorial 2', desc: 'Tonton panduan usaha ayam krispy.', href: 'https://drive.google.com/file/d/11yLgJkdK6R3OK5EqYEO2Q3XJSY1FxwIB/view?usp=sharing', thumb: 'https://drive.google.com/thumbnail?id=11yLgJkdK6R3OK5EqYEO2Q3XJSY1FxwIB&sz=w600' },
-      { kind: 'ebook', title: 'Ebook Usaha Ayam Krispy', desc: 'Buka ebook di tab baru.', href: 'https://drive.google.com/drive/folders/1o1vizeFv25FWwVfo-fp2y8f0E4JWFUXr?usp=sharing', thumb: null }
+      { kind: 'video', title: 'Video Tutorial 1', desc: 'Tonton panduan usaha ayam krispy.', src: 'media/video-tutorial-1.mp4', thumb: 'media/poster-video-1.jpg' },
+      { kind: 'video', title: 'Video Tutorial 2', desc: 'Tonton panduan usaha ayam krispy.', src: 'media/video-tutorial-2.mp4', thumb: 'media/poster-video-2.jpg' },
+      { kind: 'pdf', title: 'Bisnis Ayam Krispy Rumahan', desc: 'Buka ebook di aplikasi.', src: 'ebooks/ebook-1.pdf' },
+      { kind: 'pdf', title: 'Strategi Jualan Menuju 100 Porsi Sehari', desc: 'Buka ebook di aplikasi.', src: 'ebooks/ebook-2.pdf' },
+      { kind: 'pdf', title: 'Rahasia Membangun Brand Sendiri Tanpa Franchise', desc: 'Buka ebook di aplikasi.', src: 'ebooks/ebook-3.pdf' },
+      { kind: 'pdf', title: 'Strategi Bikin Pelanggan Repeat Order', desc: 'Buka ebook di aplikasi.', src: 'ebooks/ebook-4.pdf' }
     ];
 
     view.innerHTML =
       '<div class="page">' +
-        '<p class="intro">Video tutorial dan ebook usaha ayam krispy. Pilih salah satu untuk dibuka di tab baru.</p>' +
+        '<p class="intro">Video tutorial dan ebook usaha ayam krispy. Semua tersimpan di aplikasi dan bisa dibuka tanpa internet.</p>' +
         items.map(function (it, idx) {
           var thumbInner =
-            (it.thumb ? '<img src="' + esc(it.thumb) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="media-placeholder">' + ICON.book + '</div>') +
+            (it.thumb ? '<img src="' + esc(it.thumb) + '" alt="" loading="lazy">' : '<div class="media-placeholder">' + ICON.book + '</div>') +
             '<span class="media-play">' + ICON.play + '</span>';
-          var thumb = it.kind === 'video'
-            ? '<a class="media-thumb media-link" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(it.title) + '">' + thumbInner + '</a>'
-            : '<div class="media-thumb">' + thumbInner + '</div>';
+          var thumb = '<button type="button" class="media-thumb media-link" data-open-media data-kind="' + esc(it.kind) + '" data-src="' + esc(it.src) + '" data-title="' + esc(it.title) + '" aria-label="' + esc(it.title) + '">' + thumbInner + '</button>';
           return '<div class="card' + (idx ? ' mt-12' : '') + '">' +
             thumb +
             '<div style="margin-top:10px"><span class="tool-title">' + esc(it.title) + '</span><br><span style="color:var(--text-muted);font-size:13px">' + esc(it.desc) + '</span></div>' +
-            (it.kind === 'video' ? '' : '<a class="btn btn-gold" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" style="margin-top:12px;display:block;text-align:center;text-decoration:none">Buka Ebook</a>') +
+            (it.kind === 'video' ? '' : '<button type="button" class="btn btn-gold" data-open-media data-kind="' + esc(it.kind) + '" data-src="' + esc(it.src) + '" data-title="' + esc(it.title) + '" style="margin-top:12px;display:block;width:100%;text-align:center">Buka Ebook</button>') +
           '</div>';
         }).join('') +
         '<p class="footnote">Ayam Krispy Business Starter Kit</p>' +
       '</div>';
+
+    var mediaBtns = view.querySelectorAll('[data-open-media]');
+    Array.prototype.forEach.call(mediaBtns, function (btn) {
+      btn.addEventListener('click', function () {
+        openMediaModal(btn.getAttribute('data-title'), btn.getAttribute('data-src'), btn.getAttribute('data-kind'));
+      });
+    });
   };
 
   /* =====================================================================

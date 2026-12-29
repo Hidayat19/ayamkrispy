@@ -1,5 +1,5 @@
 /* Service worker: cache the whole app so it works offline. */
-const CACHE = 'ayamkrispy-web-v8';
+const CACHE = 'ayamkrispy-web-v9';
 const ASSETS = [
   './',
   'index.html',
@@ -19,6 +19,14 @@ const ASSETS = [
   'assets/fonts/Roboto-Black.ttf',
   'assets/fonts/Roboto-Italic.ttf',
   'assets/fonts/Roboto-BoldItalic.ttf',
+  'media/video-tutorial-1.mp4',
+  'media/video-tutorial-2.mp4',
+  'media/poster-video-1.jpg',
+  'media/poster-video-2.jpg',
+  'ebooks/ebook-1.pdf',
+  'ebooks/ebook-2.pdf',
+  'ebooks/ebook-3.pdf',
+  'ebooks/ebook-4.pdf',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',
