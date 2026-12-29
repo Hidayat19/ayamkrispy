@@ -1078,6 +1078,12 @@
           '</p>' +
         '</div>' +
         '<div class="card mt-12">' +
+          '<h2 class="card-title">Tutorial &amp; Ebook</h2>' +
+          '<p style="margin:8px 0 0;color:var(--text-muted);font-size:13px;line-height:1.55">Video tutorial dan ebook usaha ayam krispy. Link dibuka di tab baru.</p>' +
+          '<div class="btn-row" style="margin-top:12px"><a class="btn btn-primary" href="https://drive.google.com/file/d/15kX6FPrjpwfoZy0ZYWR5tpRsaKOE7e-C/view?usp=sharing" target="_blank" rel="noopener noreferrer">Video 1</a><a class="btn btn-outline" href="https://drive.google.com/file/d/11yLgJkdK6R3OK5EqYEO2Q3XJSY1FxwIB/view?usp=sharing" target="_blank" rel="noopener noreferrer">Video 2</a></div>' +
+          '<a class="btn btn-gold" href="https://drive.google.com/drive/folders/1o1vizeFv25FWwVfo-fp2y8f0E4JWFUXr?usp=sharing" target="_blank" rel="noopener noreferrer" style="margin-top:10px">Buka Ebook</a>' +
+        '</div>' +
+        '<div class="card mt-12">' +
           '<h2 class="card-title">Data &amp; penyimpanan</h2>' +
           '<p style="margin:8px 0 0;color:var(--text-muted);font-size:13px;line-height:1.55">Semua data disimpan di browser perangkat ini saja. Aplikasi tidak mengirim data ke mana pun. Menghapus data situs atau menekan tombol di bawah akan menghapus semua isian dan foto pilihan Anda.</p>' +
           '<button class="btn btn-danger-outline" id="btnClearData" style="margin-top:12px">Hapus semua data tersimpan</button>' +
